@@ -1,41 +1,41 @@
 import { useEffect, useState } from 'react';
+import { site } from '../../manifest';
 import './Footer.css';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
-function getIndiaTime(): string {
+function getZonedTime(): string {
   const now = new Date();
-  const india = new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Asia/Kolkata',
+  const formatted = new Intl.DateTimeFormat('en-GB', {
+    timeZone: site.footer.timeZone,
     hour: '2-digit',
     minute: '2-digit',
     second: '2-digit',
     hour12: false,
   }).format(now);
-  return `${india} IST`;
+  return `${formatted} ${site.footer.timeZoneLabel}`;
 }
 
 export default function Footer() {
-  const [indiaTime, setIndiaTime] = useState<string>(() => getIndiaTime());
+  const [zonedTime, setZonedTime] = useState<string>(() => getZonedTime());
 
   useEffect(() => {
-    const interval = setInterval(() => setIndiaTime(getIndiaTime()), 1000);
+    const interval = setInterval(() => setZonedTime(getZonedTime()), 1000);
     return () => clearInterval(interval);
   }, []);
 
   return (
     <footer className="footer">
       <div className="footer-content">
-        <div className="footer-quote">
-          "Nothing Is Perfect – But You Can Make It Better."
-        </div>
+        <div className="footer-quote">"{site.footer.quote}"</div>
         <div className="footer-info">
-          <div className="footer-made">Designed & Made with ❤️</div>
+          <div className="footer-made">{site.footer.madeWith}</div>
           <div className="footer-bottom">
             <span className="footer-copyright">
-              {CURRENT_YEAR}. All rights reserved
+              {CURRENT_YEAR}
+              {site.footer.copyright}
             </span>
-            <span className="footer-visitors">{indiaTime}</span>
+            <span className="footer-visitors">{zonedTime}</span>
           </div>
         </div>
       </div>

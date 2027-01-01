@@ -1,27 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://manishx.in/</loc>
+    <loc>https://your-domain.com/</loc>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://manishx.in/home</loc>
+    <loc>https://your-domain.com/home</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://manishx.in/projects</loc>
+    <loc>https://your-domain.com/ventures</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://manishx.in/blogs</loc>
+    <loc>https://your-domain.com/blogs</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://manishx.in/blogs/how-to-plan-a-project</loc>
+    <loc>https://your-domain.com/blogs/how-to-plan-a-project</loc>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://manishx.in/analytics</loc>
-    <priority>0.5</priority>
   </url>
 </urlset>

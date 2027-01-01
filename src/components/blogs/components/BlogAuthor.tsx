@@ -1,4 +1,5 @@
 import React from 'react';
+import { site } from '../../../manifest';
 import './BlogComponents.css';
 
 interface BlogAuthorProps {
@@ -8,8 +9,8 @@ interface BlogAuthorProps {
 }
 
 export const BlogAuthor: React.FC<BlogAuthorProps> = ({
-  name = 'Manish Kumar',
-  avatar = 'https://avatars.githubusercontent.com/u/153966717?s=400&u=0014e7bd6e009b5daaab37c8adc58c0d154de48c&v=4',
+  name = site.name,
+  avatar = site.avatar,
   children,
 }) => {
   return (

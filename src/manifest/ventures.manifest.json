@@ -1,0 +1,48 @@
+{
+  "sectionTitle": "My Ventures",
+  "allSectionTitle": "My Ventures",
+  "moreLabel": "More Ventures",
+  "ventures": [
+    {
+      "name": "GenofX",
+      "desc": "Agent friendly Cloud built specifically for the agents.",
+      "banner": "https://genofx.com/cover.svg",
+      "tech": ["React", "TypeScript", "Node.js"],
+      "github": "https://github.com/genofxdotcom/genofx",
+      "live": "https://genofx.com",
+      "featured": true
+    },
+    {
+      "name": "Concolave Agent",
+      "desc": "Conclave is an Multi Agentic which spawns multiple agents in a sever",
+      "banner": "https://conclave.hannan.click/screenshot.png",
+      "tech": ["SQLite", "Python"],
+      "github": "https://github.com/truehannan/conclave",
+      "live": "https://conclave.hannan.click",
+      "featured": true
+    },
+    {
+      "name": "Cloudbrain",
+      "desc": "Agent for the Cloudflare infrastructure (Discountinued)",
+      "banner": "https://github.com/truehannan/cloudbrain/raw/main/cloudbrain.png",
+      "tech": ["Vite", "React", "Python"],
+      "github": "https://github.com/truehannan/cloudbrain",
+      "isUnderDevelopment": true
+    },
+    {
+      "name": "Scotium",
+      "desc": "Github Analytical Toolset",
+      "banner": "https://github.com/truehannan/scotium-dev/raw/main/public/image.png",
+      "tech": ["React", "SQLite"],
+      "github": "https://github.com/truehannan/scotium-dev",
+      "isPrivate": true
+    },
+    {
+      "name": "Postflare",
+      "desc": "Social Media management tool for cloudflare infrastructure.",
+      "banner": "https://github.com/truehannan/postflare/blob/main/site/Screenshot%20from%202027-01-01%2011-10-48.png",
+      "tech": ["React", "JavaScript"],
+      "github": "https://github.com/truehannan/postflare"
+    }
+  ]
+}

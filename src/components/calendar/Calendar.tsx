@@ -1,6 +1,7 @@
 import { memo, useState } from 'react';
 import type { Activity } from 'react-github-calendar';
 import GitHubCalendar from 'react-github-calendar';
+import { githubProfileUrl, site } from '../../manifest';
 import './Calendar.css';
 
 const selectLast12Months = (contributions: Activity[]): Activity[] => {
@@ -29,14 +30,14 @@ function Calendar() {
   return (
     <div className="calendar-container">
       <GitHubCalendar
-        username="ig-imanish"
+        username={site.github.username}
         transformData={selectLast12Months}
         style={{ color: 'white' }}
         theme={customTheme}
         colorScheme="dark"
-        errorMessage="Getting Some Issue While Fetching... visit github.com/ig-imanish"
+        errorMessage={`Getting Some Issue While Fetching... visit ${githubProfileUrl()}`}
         labels={{
-          totalCount: 'This year, I achieved {{count}} contributions',
+          totalCount: site.github.contributionLabel,
         }}
         renderBlock={(block, activity) => (
           <g

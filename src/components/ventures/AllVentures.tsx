@@ -1,16 +1,16 @@
 import { HiArrowLeft, HiArrowRight } from 'react-icons/hi';
 import { Link } from 'react-router-dom';
-import { allProjects } from '../../data/projects';
+import { allVentures, venturesManifest } from '../../manifest';
 import SectionTitle from '../sectionTitle/SectionTitle';
-import ProjectCard from './ProjectCard';
-import './Project.css';
+import VentureCard from './VentureCard';
+import './Venture.css';
 
-export default function AllProjects() {
+export default function AllVentures() {
   return (
     <section className="project-section">
-      <SectionTitle>My Projects</SectionTitle>
-      {allProjects.map((project) => (
-        <ProjectCard key={project.name} {...project} />
+      <SectionTitle>{venturesManifest.allSectionTitle}</SectionTitle>
+      {allVentures.map((venture) => (
+        <VentureCard key={venture.name} {...venture} />
       ))}
 
       <div className="view-all-projects">

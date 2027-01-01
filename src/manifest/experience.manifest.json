@@ -1,0 +1,25 @@
+{
+  "sectionTitle": "Work Experience",
+  "items": [
+    {
+      "company": "GenofX",
+      "role": "Founder",
+      "dates": "June 2026 - Now",
+      "location": "N/A",
+      "status": "present",
+      "logoUrl": "https://github.com/genofxdotcom.png",
+      "links": ["https://your-company.example"],
+      "description": [
+         "Built the Agentic Cloud Infrastructure."
+      ]
+    },
+    {
+      "company": "Solven Media",
+      "role": "Developer",
+      "dates": "Oct 2025 - Dec 2025",
+      "status": "past",
+      "logoUrl": "https://media.licdn.com/dms/image/v2/D4D0BAQF3kSP2Kl1JlA/company-logo_400_400/B4DZ8ZOPHfI0AY-/0/1782834590392/solvenmedia_logo?e=1800489600&v=beta&t=E7iTRhd5CUjd4tYJhRwxz7pFg3SoKePdxxOUHSy0fUc",
+      "links": ["https://solvenmedia.com"]
+    }
+  ]
+}

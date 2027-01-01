@@ -1,6 +1,5 @@
 {
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/$1" },
     { "source": "/(.*)", "destination": "/" }
   ],
   "headers": [
@@ -30,12 +29,6 @@
     },
     {
       "source": "/og/(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=86400, s-maxage=31536000" }
-      ]
-    },
-    {
-      "source": "/resume/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=86400, s-maxage=31536000" }
       ]

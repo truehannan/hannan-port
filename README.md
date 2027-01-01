@@ -1,12 +1,7 @@
 <div align="center">
-  <img src="https://manishx.in/og/og-image.png" alt="Manish Kumar Portfolio" width="600" />
-  <h1>Manixh02 Portfolio v3</h1>
+  <h1>Manifest Portfolio</h1>
   <p>
-    <strong>Personal portfolio website built with React, TypeScript, and Vite</strong>
-  </p>
-  <p>
-    <a href="https://manishx.in/">Live Demo</a> ·
-    <a href="https://github.com/ig-imanish/manixh">GitHub</a>
+    <strong>Manifest-driven personal portfolio template built with React, TypeScript, and Vite</strong>
   </p>
   <p>
     <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react" alt="React 19" />
@@ -18,35 +13,61 @@
 
 ## Overview
 
-A modern, dark-themed portfolio showcasing projects, skills, work experience, and blog posts. Built with performance, accessibility, and developer experience in mind.
+A dark-themed portfolio where **every piece of personal content lives in JSON manifests** instead of being hardcoded inside components. Fill in the manifest files, drop your assets in `public/`, and the site renders itself: hero, bio, socials, work experience timeline, GitHub contribution graph, ventures (projects), and blogs.
 
 ### Features
 
-- **Hero Section** — Animated profile with daily decorations, live time, QR code toggle
-- **Skills Marquee** — Scrolling technology and tools showcase
-- **Work Timeline** — Expandable experience cards with status indicators
-- **Projects Gallery** — Featured projects with stats, badges, and tech stacks
-- **Blog System** — Rich blog post rendering with custom components (code blocks, alerts, terminals, etc.)
-- **GitHub Calendar** — Contribution activity visualization
-- **Analytics Dashboard** — Vercel Web Analytics charts (visitors, pageviews) with 24h/7d/30d views at `/analytics`
-- **Click Spark** — Canvas-based particle effect on click
-- **Text Selection Toolbar** — Copy, share, and search on text selection
-- **Dark Theme** — Custom scrollbar, glassmorphism, and consistent design system
-- **SEO Optimized** — Open Graph, Twitter Cards, JSON-LD structured data
-- **Responsive** — Fully adaptive from 350px to ultrawide
+- **Manifest-driven content** — hero profile, bio lines, community cards, socials, contact copy, nav links, footer quote/timezone, and SEO all come from `src/manifest/*.manifest.json`
+- **Work Timeline** — expandable experience cards rendered from `experience.manifest.json`
+- **Ventures gallery** — featured/all venture cards with stats, badges, sponsor icons, and tech stacks from `ventures.manifest.json`
+- **Blog system** — card listing from `blogs.manifest.json`; internal posts render registered React components, external posts link out
+- **GitHub Calendar** — contribution graph wired to the username in the site manifest
+- **Runtime SEO** — title, description, Open Graph, Twitter card, canonical URL, and JSON-LD are injected from the manifest; `index.html` stays neutral
+- **Click Spark** — canvas-based particle effect on click
+- **Text Selection Toolbar** — copy, share, and search on text selection
+- **Dark Theme** — custom scrollbar, glassmorphism, and a consistent design system
+- **Responsive** — fully adaptive from 350px to ultrawide
 
 ## Tech Stack
 
-| Category      | Technologies                                                |
-| ------------- | ----------------------------------------------------------- |
-| **Framework** | React 19, TypeScript 5.8                                    |
-| **Build**     | Vite 7                                                      |
-| **Routing**   | React Router v7                                             |
-| **Styling**   | CSS (co-located, no framework)                              |
-| **Analytics** | Vercel Web Analytics, echarts                               |
-| **Icons**     | react-icons (Font Awesome, Devicons, Simple Icons, etc.)    |
-| **Fonts**     | Geist, Geist Mono, JetBrains Mono, Outfit, Poppins, Figtree |
-| **Deploy**    | Vercel                                                      |
+| Category      | Technologies                             |
+| ------------- | ---------------------------------------- |
+| **Framework** | React 19, TypeScript 5.8                 |
+| **Build**     | Vite 7                                   |
+| **Routing**   | React Router v7                         |
+| **Styling**   | CSS (co-located, no framework)          |
+| **Icons**     | react-icons (mapped to manifest keys)    |
+| **Fonts**     | Figtree, JetBrains Mono                  |
+| **Deploy**    | Vercel                                   |
+
+## Make It Yours
+
+Everything personal is in `src/manifest/`:
+
+| File                          | Controls                                                                                       |
+| ----------------------------- | ---------------------------------------------------------------------------------------------- |
+| `site.manifest.json`          | Name, username, email, location, canonical URL, SEO tags, avatar/QR paths, hero bio lines, "currently building" badge, social links, community cards (X / Discord style), contact copy, navbar links, footer quote + timezone, and daily avatar decorations |
+| `experience.manifest.json`    | Work experience timeline entries (company, role, dates, status, logo, links, bullet points)      |
+| `ventures.manifest.json`      | Ventures shown on the home page (`"featured": true`) and the `/ventures` page                    |
+| `blogs.manifest.json`         | Blog listing cards. `type: "internal"` posts must be registered in `src/pages/blogs/registry.ts`; `type: "external"` posts link straight out |
+
+Types for every field are documented in `src/manifest/types.ts`. Icon fields reference keys mapped to `react-icons` components in `src/manifest/icons.ts` — add a mapping there before using a new icon key in a manifest.
+
+### Assets to replace
+
+- `public/images/profile/avatar.jpg` — hero avatar
+- `public/images/profile/qr-code.webp` — QR shown when toggling the avatar
+- `public/images/ventures/*.webp` — venture banners (paths come from the ventures manifest)
+- `public/blog/images/*` — blog card images (paths come from the blogs manifest)
+- `public/og/og-image.png` — social sharing image (path/absolute URL from the site manifest `seo.ogImage`)
+- `public/images/decorations/*` — daily avatar decorations (list lives in the site manifest)
+- `public/robots.txt` and `public/sitemap.xml` — replace `https://your-domain.com` with your domain
+
+### Adding an internal blog post
+
+1. Create `src/pages/blogs/MyPost.tsx` using the blog components (`BlogTitle`, `BlogParagraph`, …).
+2. Register it in `src/pages/blogs/registry.ts` under a slug.
+3. Add a `"type": "internal"` entry with that slug to `blogs.manifest.json`.
 
 ## Getting Started
 
@@ -58,8 +79,8 @@ A modern, dark-themed portfolio showcasing projects, skills, work experience, an
 ### Installation
 
 ```bash
-git clone https://github.com/ig-imanish/manixh.git
-cd manixh
+git clone <your-repo-url>
+cd <repo>
 pnpm install
 ```
 
@@ -93,23 +114,7 @@ pnpm lint
 
 ## Environment Variables
 
-Copy `.env.example` to `.env`:
-
-```bash
-cp .env.example .env
-```
-
-| Variable                | Required | Description                     |
-| ----------------------- | -------- | ------------------------------- |
-| `VITE_DECORATION_IMAGE` | No       | Override daily decoration image |
-
-The site works without environment variables. The optional analytics dashboard at `/analytics` needs the server-side Vercel variables shown in `.env.example`; configure them in your deployment provider, never in a `VITE_` variable or client-side code. Without them, the rest of the site remains available and the dashboard explains what is missing.
-
-## Use This as a Template
-
-This repository contains personal portfolio content, including profile imagery, a résumé, project descriptions, and links. The MIT license covers the repository's code; it does not automatically grant rights to reuse those personal materials or third-party assets. Replace the content and verify asset permissions before publishing a modified copy.
-
-To run your own copy, update the site URL and social metadata in `index.html`, `public/robots.txt`, and `public/sitemap.xml`, and replace the profile, résumé, project, and blog assets and content under `public/` and `src/`.
+The site works without any environment variables. Optionally copy `.env.example` to `.env` to override the daily decoration image with `VITE_DECORATION_IMAGE`.
 
 ## Project Structure
 
@@ -117,31 +122,40 @@ To run your own copy, update the site URL and social metadata in `index.html`, `
 src/
 ├── components/          # Reusable UI components
 │   ├── blogs/           # Blog post components
-│   ├── calendar/        # GitHub contribution calendar
-│   ├── analytics/       # Analytics dashboard + chart (echarts)
-│   ├── analyticsSection/# Home page analytics teaser
-│   ├── contactMe/       # Contact section
-│   ├── experience/      # Work experience timeline
-│   ├── footer/          # Site footer with quote, copyright, IST clock
-│   ├── heroSection/     # Hero/profile section
+│   ├── calendar/        # GitHub contribution calendar (manifest username)
+│   ├── contactMe/       # Contact section (manifest socials)
+│   ├── experience/      # Work experience timeline (manifest items)
+│   ├── footer/          # Footer with manifest quote + clock
+│   ├── heroSection/     # Hero/profile section (manifest profile + bio)
 │   ├── loading/         # Loading screen
-│   ├── projects/        # Project cards and listings
+│   ├── navbar/          # Navbar with manifest links
 │   ├── sectionTitle/    # Section title with decorations
-│   ├── skillSection/    # Skills marquee
+│   ├── ventures/        # Venture cards and listings (manifest data)
 │   └── textSelection/   # Text selection toolbar
-├── data/                # Static data (image paths, etc.)
-├── hooks/               # Custom React hooks
+├── manifest/            # THE place for your content
+│   ├── types.ts         # Manifest field documentation
+│   ├── icons.ts         # Icon key -> react-icons mapping
+│   ├── seo.ts           # Runtime SEO from the site manifest
+│   ├── index.ts          # Typed manifest loader + helpers
+│   └── *.manifest.json  # site / experience / ventures / blogs
 ├── pages/               # Route-level page components
-│   ├── blogs/           # Blog pages
-│   ├── analytics/       # Analytics dashboard page
+│   ├── blogs/           # Blog listing, post page, internal posts + registry
 │   ├── home/            # Home page
 │   └── notFound/        # 404 page
-├── utils/               # Utility functions
-├── App.tsx              # Root component with routing
+├── App.tsx              # Root component with routing + SEO bootstrap
 ├── App.css              # Global app styles
 ├── index.css            # CSS variables and resets
 └── main.tsx             # Application entry point
 ```
+
+## Routes
+
+| Route             | Page                                                         |
+| ----------------- | ------------------------------------------------------------ |
+| `/`, `/home`      | Home (hero, experience, featured ventures, contact, footer)  |
+| `/ventures`       | All ventures                                                 |
+| `/blogs`          | Blog listing                                                 |
+| `/blogs/:slug`    | Internal blog post (via the registry)                        |
 
 ## Deployment
 
@@ -149,8 +163,11 @@ The project is pre-configured for [Vercel](https://vercel.com/):
 
 1. Push to a GitHub repository.
 2. Import the project in Vercel.
-3. Set the required environment variables.
-4. Deploy — `vercel.json` handles SPA routing; `/api/*` passes through to serverless functions (set `VERCEL_TOKEN`, `VERCEL_PROJECT_ID`, `VERCEL_TEAM_ID` for the analytics dashboard).
+3. Deploy — `vercel.json` handles SPA routing and asset caching headers.
+
+## Use This as a Template
+
+Replace the manifest JSON files and the `public/` assets listed above before publishing your copy. The MIT license covers the repository's code; it does not automatically grant rights to reuse bundled images or third-party assets. Verify asset permissions before publishing.
 
 ## Contributing
 
@@ -159,7 +176,3 @@ Please see [CONTRIBUTING.md](CONTRIBUTING.md) for details.
 ## License
 
 Distributed under the MIT License. See [LICENSE](LICENSE) for more information.
-
-## Contact
-
-Manish Kumar — [work.manishh02@gmail.com](mailto:work.manishh02@gmail.com) — [@Manixh02](https://x.com/Manixh02)

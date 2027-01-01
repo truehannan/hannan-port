@@ -1,4 +1,4 @@
-# Contributing to Manixh02 Portfolio
+# Contributing to the Manifest Portfolio Template
 
 Thank you for considering contributing! This document outlines the guidelines for contributing to this project.
 
@@ -10,7 +10,7 @@ By participating, you agree to abide by the [Code of Conduct](CODE_OF_CONDUCT.md
 
 ### Reporting Bugs
 
-1. Check the [issues](https://github.com/ig-imanish/manixh/issues) to avoid duplicates.
+1. Check the issues list of the upstream repository to avoid duplicates.
 2. Use the bug report template.
 3. Include clear reproduction steps, environment details, and screenshots if relevant.
 
@@ -38,11 +38,15 @@ By participating, you agree to abide by the [Code of Conduct](CODE_OF_CONDUCT.md
 The project uses pnpm and Node.js 20 or newer (see the CI workflow). `package-lock.json` is not used by CI; use `pnpm-lock.yaml` and `pnpm install --frozen-lockfile` for reproducible installs.
 
 ```bash
-git clone https://github.com/ig-imanish/manixh.git
-cd manixh
+git clone <your-repo-url>
+cd <repo>
 pnpm install
 pnpm dev
 ```
+
+## Content vs. Code
+
+This template separates content from code. Personal content belongs in the JSON manifests under `src/manifest/` and the assets under `public/`; component changes should read from the manifests instead of hardcoding personal data. See `src/manifest/types.ts` for the documented schema.
 
 ## Coding Conventions
 
@@ -70,4 +74,4 @@ Use conventional commits:
 
 ## Questions?
 
-Open a [discussion](https://github.com/ig-imanish/manixh/discussions) or reach out via [work.manishh02@gmail.com](mailto:work.manishh02@gmail.com).
+Open a discussion on the upstream repository.

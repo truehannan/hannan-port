@@ -1,39 +1,26 @@
-import type { IconType } from 'react-icons';
-import { FaGithub, FaInfoCircle } from 'react-icons/fa';
 import { HiExternalLink } from 'react-icons/hi';
+import { FaGithub, FaInfoCircle } from 'react-icons/fa';
 import { LuConstruction } from 'react-icons/lu';
 import { RiGitRepositoryPrivateLine } from 'react-icons/ri';
-import './Project.css';
+import { resolveIcon } from '../../manifest';
+import type { VentureManifest } from '../../manifest/types';
+import './Venture.css';
 
-interface ProjectCardProps {
-  banner: string;
-  name: string;
-  desc: string;
-  tech: string[];
-  github: string;
-  live?: string;
-  demoWarning?: boolean;
-  isUnderDevelopment?: boolean;
-  isPrivate?: boolean;
-  sponsor?: {
-    icon: IconType;
-  };
-  stats?: string;
-}
-
-export default function ProjectCard({
-  banner,
+export default function VentureCard({
   name,
   desc,
+  banner,
   tech,
   github,
   live,
+  stats,
+  sponsorIcon,
+  sponsorLabel,
   demoWarning,
   isUnderDevelopment,
   isPrivate,
-  sponsor,
-  stats,
-}: ProjectCardProps) {
+}: VentureManifest) {
+  const SponsorIcon = resolveIcon(sponsorIcon);
 
   return (
     <div className="project-card">
@@ -44,10 +31,12 @@ export default function ProjectCard({
             <span className="stats-text">{stats}</span>
           </div>
         )}
-        {sponsor && (
+        {SponsorIcon && (
           <div className="sponsor-badge">
-            <span className="sponsor-text">Sponsored By</span>
-            {sponsor.icon && <sponsor.icon className="sponsor-icon" />}
+            <span className="sponsor-text">
+              {sponsorLabel ?? 'Sponsored By'}
+            </span>
+            <SponsorIcon className="sponsor-icon" />
           </div>
         )}
       </div>
@@ -69,9 +58,7 @@ export default function ProjectCard({
                 <LuConstruction className="demo-warning-icon" />
                 <div className="demo-warning-tooltip">
                   <p>Functionality might not work properly</p>
-                  <p>
-                    Currently Building This Project, So its Under Development
-                  </p>
+                  <p>This venture is currently under development</p>
                 </div>
               </div>
             )}
@@ -79,8 +66,8 @@ export default function ProjectCard({
               <div className="demo-warning-container green">
                 <RiGitRepositoryPrivateLine className="demo-warning-icon" />
                 <div className="demo-warning-tooltip">
-                  <p>This is a private Project</p>
-                  <p>Github Repo/ Code is not available for this project</p>
+                  <p>This is a private venture</p>
+                  <p>Github Repo/ Code is not available for this venture</p>
                 </div>
               </div>
             )}
@@ -111,8 +98,8 @@ export default function ProjectCard({
         <div className="project-desc">{desc}</div>
         <span className="project-tech-label">Technologies Used:</span>
         <div className="project-tech">
-          {tech.map((t, idx) => (
-            <span key={idx}>{t}</span>
+          {tech.map((item, idx) => (
+            <span key={idx}>{item}</span>
           ))}
         </div>
       </div>

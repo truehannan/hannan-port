@@ -1,5 +1,5 @@
 {
-  "name": "manixh",
+  "name": "manifest-portfolio",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -13,10 +13,7 @@
     "typecheck": "tsc -b --noEmit"
   },
   "dependencies": {
-    "@vercel/analytics": "2.0.1",
     "date-fns": "4.1.0",
-    "echarts": "^6.1.0",
-    "qrcode.react": "^4.2.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "react-github-calendar": "^4.5.10",

@@ -1,0 +1,171 @@
+{
+  "name": "Hannan",
+  "username": "truehannan",
+  "usernameUrl": "https://x.com/truehannan",
+  "email": "hello@hannan.click",
+  "location": "Sargodha, Pakistan",
+  "url": "https://hannan.click",
+
+  "github": {
+    "username": "truehannan",
+    "contributionLabel": "This year, I achieved {{count}} contributions"
+  },
+
+  "seo": {
+    "title": "Hannan Naveed | Founder and Tech Enthusiastic",
+    "description": "Open Source developer and Founder of GenofX. Engineer on part time and Tech Enthusiastic on usual",
+    "keywords": "Hannan Naveed, Founder and Developer, GenofX",
+    "ogImage": "/image.png",
+    "twitterSite": "@truehannan"
+  },
+
+  "avatar": "/images/profile/avatar.jpg",
+  "qrCode": "/images/profile/qr-code.webp",
+
+  "heartTooltip": "",
+
+  "currentlyBuilding": {
+    "text": "Building GenofX",
+    "url": "https://genofx.com",
+    "logo": "/images/profile/avatar.jpg",
+    "tooltip": "Agent Friendly Cloud Provider built for agents"
+  },
+
+  "bio": [
+    [{ "text": "Hi, I am a " }, { "text": "Founder", "highlight": true }],
+    [
+      { "text": "Working on " },
+      { "text": "your focus area", "highlight": true },
+      { "text": " and " },
+      { "text": "shipping things", "highlight": true },
+      { "text": " people use." }
+    ],
+    [
+      { "text": "Always " },
+      { "text": "learning", "highlight": true },
+      { "text": ", " },
+      { "text": "building", "highlight": true },
+      { "text": ", and turning ideas into Ventures." }
+    ]
+  ],
+
+  "socials": [
+    {
+      "name": "GitHub",
+      "url": "https://github.com/truehannan",
+      "icon": "github",
+      "color": "#333",
+      "inHero": true
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://linkedin.com/in/truehannan",
+      "icon": "linkedin",
+      "color": "#0077B5",
+      "inHero": true
+    },
+    {
+      "name": "X",
+      "url": "https://x.com/truehannan",
+      "icon": "x",
+      "color": "#1DA1F2",
+      "inHero": true
+    },
+    {
+      "name": "Instagram",
+      "url": "https://instagram.com/hannan.byte",
+      "icon": "instagram",
+      "color": "#E4405F",
+      "inHero": true
+    },
+    {
+      "name": "Email",
+      "url": "mailto:hello@hannan.click",
+      "icon": "envelope",
+      "color": "#EA4335"
+    }
+  ],
+
+  "communityCards": [
+    {
+      "variant": "twitter",
+      "title": "Hannan",
+      "subtitle": "@truehannan",
+      "url": "https://x.com/truehannan",
+      "icon": "x",
+      "cta": "Follow",
+      "verified": true
+    },
+  ],
+
+  "contact": {
+    "heading": "Let's Connect",
+    "description": "Feel free to reach out through any of these platforms",
+    "buttonLabel": "Email Me",
+    "buttonTooltip": "Available for your emails"
+  },
+
+  "nav": [
+    { "to": "/", "label": "Home", "end": true },
+    { "to": "/ventures", "label": "Ventures" },
+    { "to": "/blogs", "label": "Blogs" }
+  ],
+
+  "footer": {
+    "quote": "Nothing Is Perfect – But You Can Make It Better.",
+    "timeZone": "Asia/Karachi",
+    "timeZoneLabel": "PST",
+    "madeWith": "Designed & Made with ❤️",
+    "copyright": ". All rights reserved"
+  },
+
+  "template": {
+    "repoUrl": "https://github.com/truehannan/hannan-port",
+    "repoLabel": "Open-source"
+  },
+
+  "decorations": [
+    {
+      "filename": "/images/decorations/soul_leaving_body.png",
+      "name": "Soul Leaving Body",
+      "description": "Sunday vibes",
+      "day": 0
+    },
+    {
+      "filename": "/images/decorations/cyber_katana.png",
+      "name": "Cyber Katana",
+      "description": "Monday motivation",
+      "day": 1
+    },
+    {
+      "filename": "/images/decorations/candlelight_dark.png",
+      "name": "Candlelight Dark",
+      "description": "Tuesday focus",
+      "day": 2
+    },
+    {
+      "filename": "/images/decorations/cyber_katana.png",
+      "name": "Cyber Katana",
+      "description": "Wednesday weirdness",
+      "day": 3
+    },
+    {
+      "filename": "/images/decorations/candlelight_dark.png",
+      "name": "Candlelight Dark",
+      "description": "Thursday thinking",
+      "day": 4
+    },
+    {
+      "filename": "/images/decorations/shy.png",
+      "name": "Shy",
+      "description": "Friday flow",
+      "day": 5
+    },
+    {
+      "filename": "/images/decorations/blossomburst.png",
+      "name": "Blossom Burst",
+      "description": "Saturday style",
+      "day": 6
+    }
+  ]
+}

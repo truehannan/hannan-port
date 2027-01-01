@@ -1,0 +1,26 @@
+{
+  "sectionTitle": "My Blog",
+  "description": "Sharing my knowledge and experiences to help others grow.",
+  "posts": [
+    {
+      "type": "internal",
+      "slug": "how-to-plan-a-project",
+      "title": "How to Plan a Project: A-to-Z",
+      "date": "Oct 23, 2025",
+      "readTime": "12 min read",
+      "excerpt": "Stop jumping straight into coding! Learn the professional way to plan your projects from idea to deployment.",
+      "image": "/blog/images/howToPlanAProject.jpg",
+      "tags": ["Planning", "Best Practices", "Architecture"]
+    },
+    {
+      "type": "external",
+      "url": "https://your-article.example/first-external-post",
+      "title": "Your External Article",
+      "date": "Jan 18, 2026",
+      "readTime": "2 min read",
+      "excerpt": "External posts link straight out to the platform where they were published.",
+      "image": "/blog/images/howToPlanAProject.jpg",
+      "tags": ["Writing", "External"]
+    }
+  ]
+}

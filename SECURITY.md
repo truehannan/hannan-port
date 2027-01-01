@@ -3,13 +3,13 @@
 ## Supported Versions
 
 | Version | Supported          |
-| ------- | ------------------ |
-| 0.x     | :white_check_mark: |
+| --------------------- | ------------------ |
+| 0.x                   | :white_check_mark: |
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability, please report it by emailing
-[work.manishh02@gmail.com](mailto:work.manishh02@gmail.com).
+If you discover a security vulnerability, please report it by emailing the
+maintainer address listed in the upstream repository.
 
 Do **not** open a public issue for security vulnerabilities.
 
@@ -18,13 +18,13 @@ fix. You should receive updates at least every 5 business days.
 
 ## Environment Variables
 
-Server-side API keys (`VERCEL_TOKEN`, `VERCEL_PROJECT_ID`, `VERCEL_TEAM_ID`)
-are configured on the hosting platform (Vercel), never in client code. The
-values in `.env.example` are blank placeholders. When deploying your own instance:
+The site runs without any environment variables. The only optional variable
+(`VITE_DECORATION_IMAGE`) customizes presentation, not secrets. When deploying
+your own instance:
 
-1. Create a Vercel token at https://vercel.com/account/settings/tokens
-2. Add the token and project IDs as environment variables on the hosting
-   platform.
+1. Never put secrets in `src/manifest/` — manifests ship to the browser bundle.
+2. Keep any future server-side secrets on the hosting platform, never in client
+   code.
 3. Never commit your real `.env` file to version control.
 
 ## Best Practices

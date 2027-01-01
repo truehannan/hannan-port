@@ -1,25 +1,20 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { BsFillArrowThroughHeartFill } from 'react-icons/bs';
-import { FaXTwitter } from 'react-icons/fa6';
 import { GrLocation } from 'react-icons/gr';
 import { HiQrCode, HiUser } from 'react-icons/hi2';
 import { LuTimer } from 'react-icons/lu';
 import { RiVerifiedBadgeFill } from 'react-icons/ri';
-import { userImages } from '../../data/images';
-import { socialLinks } from '../../data/socialLinks';
-import { siteConfig } from '../../data/siteConfig';
 import {
   getDecorationByFilename,
   getDecorationFilename,
   getTodaysDecoration,
-} from '../../utils/ImageDecoration';
+  heroSocialLinks,
+  resolveIcon,
+  site,
+} from '../../manifest';
 import Tooltip from '../tooltip/Tooltip';
 
 import './HeroSection.css';
-
-const heroSocialLinks = socialLinks.filter((link) =>
-  ['GitHub', 'Resume', 'Medium', 'Instagram', 'LinkedIn'].includes(link.name),
-);
 
 const LiveClock = React.memo(function LiveClock() {
   const [time, setTime] = React.useState(() => new Date());
@@ -76,17 +71,13 @@ export default function HeroSection() {
     const loadDecoration = async () => {
       const filename = getDecorationFilename();
       setCurrentDecoration(filename);
-      const decorationData = getDecorationByFilename(filename);
-      setDecorationInfo(decorationData);
+      setDecorationInfo(getDecorationByFilename(filename));
     };
     loadDecoration();
   }, []);
 
   const handleQrToggle = () => {
-    setShowQR((prev) => {
-      const next = !prev;
-      return next;
-    });
+    setShowQR((prev) => !prev);
   };
 
   return (
@@ -95,13 +86,9 @@ export default function HeroSection() {
         <div className="hero-section-avatar-wrapper">
           <div className="user-image hero-section-avatar">
             <img
-              src={
-                showQR ? userImages.profile.qrCode : userImages.profile.avatar
-              }
+              src={showQR ? site.qrCode : site.avatar}
               alt={
-                showQR
-                  ? `${siteConfig.name} contact QR code`
-                  : `${siteConfig.name} profile`
+                showQR ? `${site.name} contact QR code` : `${site.name} profile`
               }
               style={{
                 transition: 'opacity 0.3s ease',
@@ -139,61 +126,64 @@ export default function HeroSection() {
           <div className="hero-section-profile-main">
             <div className="hero-section-profile-name-row">
               <h1 className="hero-section-profile-name">
-                {siteConfig.name}{' '}
-                <Tooltip text="My heart when I saw you" position="right">
-                  <span className="heart">
-                    <BsFillArrowThroughHeartFill color="red" size={18} />
-                  </span>
-                </Tooltip>
+                {site.name}{' '}
+                {site.heartTooltip && (
+                  <Tooltip text={site.heartTooltip} position="right">
+                    <span className="heart">
+                      <BsFillArrowThroughHeartFill color="red" size={18} />
+                    </span>
+                  </Tooltip>
+                )}
               </h1>
             </div>
             <div className="hero-section-profile-username">
               <a
-                href="http://x.com/Manixh02"
+                href={site.usernameUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                @{siteConfig.username}
+                @{site.username}
               </a>
             </div>
-            <div className="hero-section-profile-status-row">
-              <span
-                className="availability-text"
-                onClick={() => {
-                  window.open('https://ossium.in/?ref=manishx.in', '_blank');
-                }}
-                style={{
-                  cursor: 'pointer',
-                  fontWeight: '700',
-                  color: '#fff',
-                  textDecoration: 'underline',
-                  fontSize: '1em',
-                  marginLeft: 4,
-                }}
-              >
-                <Tooltip
-                  text="A platform for open source contributors to discover and collaborate on projects"
-                  position="bottom"
+            {site.currentlyBuilding && (
+              <div className="hero-section-profile-status-row">
+                <span
+                  className="availability-text"
+                  onClick={() => {
+                    window.open(site.currentlyBuilding?.url, '_blank');
+                  }}
+                  style={{
+                    cursor: 'pointer',
+                    fontWeight: '700',
+                    color: '#fff',
+                    textDecoration: 'underline',
+                    fontSize: '1em',
+                    marginLeft: 4,
+                  }}
                 >
-                  <span
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '4px',
-                    }}
+                  <Tooltip
+                    text={site.currentlyBuilding.tooltip}
+                    position="bottom"
                   >
-                    Building ossium.in{' '}
-                    <img
-                      src="https://ossium.in/ossium_logo_trans.png"
-                      height="15px"
-                    />
-                  </span>
-                </Tooltip>
-              </span>
-            </div>
+                    <span
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '4px',
+                      }}
+                    >
+                      {site.currentlyBuilding.text}{' '}
+                      {site.currentlyBuilding.logo && (
+                        <img src={site.currentlyBuilding.logo} height="15px" />
+                      )}
+                    </span>
+                  </Tooltip>
+                </span>
+              </div>
+            )}
             <div className="hero-section-profile-meta-row">
               <span className="hero-section-profile-meta">
-                <GrLocation /> {siteConfig.location}
+                <GrLocation /> {site.location}
               </span>
               <span className="hero-section-profile-dot">•</span>
               <LiveClock />
@@ -205,88 +195,94 @@ export default function HeroSection() {
         <div className="about-me">
           <div className="about-me-content">
             <ul className="about-bio">
-              <li className="about-bio-item">
-                <span className="about-bio-marker" />
-                <span>
-                  Hi, I am a{' '}
-                  <span className="bio-highlight">Full Stack Developer</span>
-                </span>
-              </li>
-              <li className="about-bio-item">
-                <span className="about-bio-marker" />
-                <span>
-                  Developer of <span className="bio-highlight">Ossium</span>,
-                  helping 1,500+ developers discover and contribute to{' '}
-                  <span className="bio-highlight">open source</span>.
-                </span>
-              </li>
-              <li className="about-bio-item">
-                <span className="about-bio-marker" />
-                <span>
-                  Always <span className="bio-highlight">shipping</span>,{' '}
-                  <span className="bio-highlight">learning</span>, and turning
-                  ideas into products people actually use.
-                </span>
-              </li>
+              {site.bio.map((line, lineIdx) => (
+                <li className="about-bio-item" key={lineIdx}>
+                  <span className="about-bio-marker" />
+                  <span>
+                    {line.map((segment, segmentIdx) =>
+                      segment.highlight ? (
+                        <span className="bio-highlight" key={segmentIdx}>
+                          {segment.text}
+                        </span>
+                      ) : (
+                        <span key={segmentIdx}>{segment.text}</span>
+                      ),
+                    )}
+                  </span>
+                </li>
+              ))}
             </ul>
           </div>
           <div className="hero-divider" />
 
           <div className="community-links">
-            <a
-              href="https://x.com/Manixh02"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="twitter-card"
-            >
-              <div className="twitter-card-left">
-                <FaXTwitter className="twitter-icon" />
-              </div>
-              <div className="twitter-card-middle">
-                <span className="twitter-name">
-                  {siteConfig.name} <RiVerifiedBadgeFill color="#1D9BF0" />
-                </span>
-                <span className="twitter-handle">@{siteConfig.username}</span>
-              </div>
-              <div className="twitter-card-right">
-                <span className="twitter-follow-btn">Follow</span>
-              </div>
-            </a>
+            {site.communityCards.map((card) => {
+              const Icon = resolveIcon(card.icon);
+              const shared = {
+                href: card.url,
+                target: '_blank',
+                rel: 'noopener noreferrer',
+                className:
+                  card.variant === 'twitter'
+                    ? 'twitter-card'
+                    : 'discord-invite',
+              } as const;
 
-            <a
-              href="https://discord.gg/VxxfMdM6eN"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="discord-invite"
-            >
-              <div className="discord-invite-left">
-                <img
-                  src="https://res.cloudinary.com/duwlje1nq/image/upload/v1783249504/f7943dfd3ac9498d8875f9922e4577f0_mqs8mu.webp"
-                  alt="Discord"
-                  className="discord-server-logo"
-                />
-              </div>
-              <div className="discord-invite-middle">
-                <span className="discord-server-name">
-                  Tech Nerds ( discord )
-                </span>
-                <span className="discord-server-stats">
-                  <span className="discord-online-dot" />
-                  <span>For Developers</span>
-                </span>
-              </div>
-              <div className="discord-invite-right">
-                <span className="discord-join-btn">Join :)</span>
-              </div>
-            </a>
+              if (card.variant === 'twitter') {
+                return (
+                  <a {...shared} key={card.url}>
+                    <div className="twitter-card-left">
+                      {Icon && <Icon className="twitter-icon" />}
+                    </div>
+                    <div className="twitter-card-middle">
+                      <span className="twitter-name">
+                        {card.title}{' '}
+                        {card.verified && (
+                          <RiVerifiedBadgeFill color="#1D9BF0" />
+                        )}
+                      </span>
+                      <span className="twitter-handle">{card.subtitle}</span>
+                    </div>
+                    <div className="twitter-card-right">
+                      <span className="twitter-follow-btn">{card.cta}</span>
+                    </div>
+                  </a>
+                );
+              }
+
+              return (
+                <a {...shared} key={card.url}>
+                  <div className="discord-invite-left">
+                    {Icon ? (
+                      <Icon className="discord-server-logo" />
+                    ) : (
+                      card.image && (
+                        <img
+                          src={card.image}
+                          alt={card.title}
+                          className="discord-server-logo"
+                        />
+                      )
+                    )}
+                  </div>
+                  <div className="discord-invite-middle">
+                    <span className="discord-server-name">{card.title}</span>
+                    <span className="discord-server-stats">
+                      <span className="discord-online-dot" />
+                      <span>{card.subtitle}</span>
+                    </span>
+                  </div>
+                  <div className="discord-invite-right">
+                    <span className="discord-join-btn">{card.cta}</span>
+                  </div>
+                </a>
+              );
+            })}
           </div>
 
           <div className="contact-me">
-            <Tooltip text="24x7 available for your emails" position="top">
-              <a
-                className="contact-btn"
-                href={`mailto:${siteConfig.email}`}
-              >
+            <Tooltip text={site.contact.buttonTooltip} position="top">
+              <a className="contact-btn" href={`mailto:${site.email}`}>
                 <svg
                   height="1em"
                   width="1em"
@@ -310,23 +306,29 @@ export default function HeroSection() {
                     ></path>
                   </g>
                 </svg>
-                Email Me
+                {site.contact.buttonLabel}
               </a>
             </Tooltip>
             <span>|</span>
             <div className="contact-links">
-              {heroSocialLinks.map((link, index) => (
-                <Tooltip key={index} text={link.name} position="top">
-                  <a
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="contact-link-btn"
-                  >
-                    <span className="contact-link-icon">{link.icon}</span>
-                  </a>
-                </Tooltip>
-              ))}
+              {heroSocialLinks.map((link) => {
+                const Icon = resolveIcon(link.icon);
+                if (!Icon) return null;
+                return (
+                  <Tooltip key={link.name} text={link.name} position="top">
+                    <a
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="contact-link-btn"
+                    >
+                      <span className="contact-link-icon">
+                        <Icon />
+                      </span>
+                    </a>
+                  </Tooltip>
+                );
+              })}
             </div>
           </div>
         </div>

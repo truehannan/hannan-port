@@ -292,16 +292,16 @@ Author's note section with avatar.
 </BlogAuthor>
 ```
 
-Default values:
+Default values (from `src/manifest/site.manifest.json`):
 
-- `name`: "Manish Kumar"
-- `avatar`: "/my-av.webp"
+- `name`: `site.name`
+- `avatar`: `site.avatar`
 
 ---
 
 ## Complete Example
 
-See `src/pages/blogs/ExampleBlog.tsx` for a complete working example using all components.
+See `src/pages/blogs/HowToPlanAProject.tsx` for a complete working example using many of the components.
 
 ## Styling
 

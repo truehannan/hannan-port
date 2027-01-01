@@ -1,29 +1,24 @@
-import React, { Suspense } from 'react';
-import { Analytics } from '@vercel/analytics/react';
+import React, { Suspense, useEffect } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import ClickSpark from './components/ClickSpark';
 import Loading from './components/loading/Loading';
 import Navbar from './components/navbar/Navbar';
+import { applySeoFromManifest } from './manifest/seo';
 import './App.css';
 
 const Home = React.lazy(() => import('./pages/home/Home'));
-const ProjectsLayout = React.lazy(() => import('./pages/ProjectsLayout'));
+const VenturesLayout = React.lazy(() => import('./pages/VenturesLayout'));
 const BlogsLayout = React.lazy(() => import('./pages/blogs/BlogLayout'));
-const HowToPlanAProject = React.lazy(
-  () => import('./pages/blogs/HowToPlanAProject'),
-);
-const UsesLayout = React.lazy(() => import('./pages/uses/UsesLayout'));
-const ResumeLayout = React.lazy(() => import('./pages/resume/ResumeLayout'));
-const AnalyticsLayout = React.lazy(
-  () => import('./pages/analytics/AnalyticsLayout'),
-);
-const SupportLayout = React.lazy(() => import('./pages/support/SupportLayout'));
+const BlogPost = React.lazy(() => import('./pages/blogs/BlogPost'));
 const PageNotFound = React.lazy(() => import('./pages/notFound/PageNotFound'));
 
 function App() {
+  useEffect(() => {
+    applySeoFromManifest();
+  }, []);
+
   return (
     <BrowserRouter>
-      <Analytics />
       <Navbar />
       <ClickSpark
         sparkColor="#ffffffff"
@@ -38,16 +33,9 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/home" element={<Home />} />
-            <Route path="/projects" element={<ProjectsLayout />} />
+            <Route path="/ventures" element={<VenturesLayout />} />
             <Route path="/blogs" element={<BlogsLayout />} />
-            <Route
-              path="/blogs/how-to-plan-a-project"
-              element={<HowToPlanAProject />}
-            />
-            <Route path="/uses" element={<UsesLayout />} />
-            <Route path="/resume" element={<ResumeLayout />} />
-            <Route path="/analytics" element={<AnalyticsLayout />} />
-            <Route path="/support" element={<SupportLayout />} />
+            <Route path="/blogs/:slug" element={<BlogPost />} />
             <Route path="*" element={<PageNotFound />} />
           </Routes>
         </Suspense>
