@@ -53,10 +53,6 @@ export function applySeoFromManifest(): void {
     property: 'og:description',
     content: seo.description,
   });
-  upsertMeta('meta[property="og:image"]', {
-    property: 'og:image',
-    content: new URL(seo.ogImage, site.url).toString(),
-  });
   upsertMeta('meta[property="og:url"]', {
     property: 'og:url',
     content: site.url,
@@ -81,10 +77,6 @@ export function applySeoFromManifest(): void {
   upsertMeta('meta[name="twitter:description"]', {
     name: 'twitter:description',
     content: seo.description,
-  });
-  upsertMeta('meta[name="twitter:image"]', {
-    name: 'twitter:image',
-    content: new URL(seo.ogImage, site.url).toString(),
   });
   if (seo.twitterSite) {
     upsertMeta('meta[name="twitter:site"]', {

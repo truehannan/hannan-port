@@ -9,9 +9,7 @@
       "status": "present",
       "logoUrl": "https://github.com/genofxdotcom.png",
       "links": ["https://your-company.example"],
-      "description": [
-         "Built the Agentic Cloud Infrastructure."
-      ]
+      "description": ["Built the Agentic Cloud Infrastructure."]
     },
     {
       "company": "Solven Media",

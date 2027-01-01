@@ -15,7 +15,6 @@
     "title": "Hannan Naveed | Founder and Tech Enthusiastic",
     "description": "Open Source developer and Founder of GenofX. Engineer on part time and Tech Enthusiastic on usual",
     "keywords": "Hannan Naveed, Founder and Developer, GenofX",
-    "ogImage": "/image.png",
     "twitterSite": "@truehannan"
   },
 
@@ -35,7 +34,7 @@
     [{ "text": "Hi, I am a " }, { "text": "Founder", "highlight": true }],
     [
       { "text": "Working on " },
-      { "text": "your focus area", "highlight": true },
+      { "text": "GenofX", "highlight": true },
       { "text": " and " },
       { "text": "shipping things", "highlight": true },
       { "text": " people use." }
@@ -95,7 +94,7 @@
       "icon": "x",
       "cta": "Follow",
       "verified": true
-    },
+    }
   ],
 
   "contact": {
@@ -107,8 +106,7 @@
 
   "nav": [
     { "to": "/", "label": "Home", "end": true },
-    { "to": "/ventures", "label": "Ventures" },
-    { "to": "/blogs", "label": "Blogs" }
+    { "to": "/ventures", "label": "Ventures" }
   ],
 
   "footer": {

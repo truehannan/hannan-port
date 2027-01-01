@@ -9,14 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- All personal content now lives in JSON manifests under `src/manifest/` (site, experience, ventures, blogs).
+- All personal content now lives in JSON manifests under `src/manifest/` (site, experience, ventures).
 - Projects renamed to ventures; route is `/ventures`.
 - SEO metadata is applied at runtime from the site manifest.
 - GitHub contribution calendar reads its username from the site manifest.
-- Blog listing and internal post routing are driven by `blogs.manifest.json` plus the slug registry.
 
 ### Removed
 
+- Blog system (listing page, internal post registry, blog components, and blog assets).
+- Open Graph / Twitter card sharing images and the `public/og` asset directory.
 - Analytics page/section, serverless analytics API, and Vercel Analytics integration.
 - Skills section, `/uses` page and section, `/resume` page and asset, and `/support` page.
 

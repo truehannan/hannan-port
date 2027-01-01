@@ -1,9 +1,7 @@
 import siteJson from './site.manifest.json';
 import experienceJson from './experience.manifest.json';
 import venturesJson from './ventures.manifest.json';
-import blogsJson from './blogs.manifest.json';
 import type {
-  BlogPostManifest,
   DecorationImage,
   ExperienceManifest,
   ResolvedSocial,
@@ -20,11 +18,6 @@ import { resolveIcon } from './icons';
 export const site = siteJson as SiteManifest;
 export const experience = experienceJson as ExperienceManifest;
 export const venturesManifest = venturesJson as VenturesManifest;
-export const blogs = blogsJson as {
-  sectionTitle: string;
-  description: string;
-  posts: BlogPostManifest[];
-};
 
 export type { VentureManifest };
 
@@ -56,20 +49,6 @@ export const featuredVentures: VentureManifest[] =
   venturesManifest.ventures.filter((venture) => venture.featured);
 
 export const allVentures: VentureManifest[] = venturesManifest.ventures;
-
-/* ---------------------------------------------------------------- */
-/* Blogs                                                             */
-/* ---------------------------------------------------------------- */
-
-export function findBlogPost(slug: string): BlogPostManifest | undefined {
-  return blogs.posts.find(
-    (post) => post.type === 'internal' && post.slug === slug,
-  );
-}
-
-export const externalBlogPosts = blogs.posts.filter(
-  (post) => post.type === 'external',
-);
 
 /* ---------------------------------------------------------------- */
 /* Decorations (daily avatar art)                                    */

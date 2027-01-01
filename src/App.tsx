@@ -8,8 +8,6 @@ import './App.css';
 
 const Home = React.lazy(() => import('./pages/home/Home'));
 const VenturesLayout = React.lazy(() => import('./pages/VenturesLayout'));
-const BlogsLayout = React.lazy(() => import('./pages/blogs/BlogLayout'));
-const BlogPost = React.lazy(() => import('./pages/blogs/BlogPost'));
 const PageNotFound = React.lazy(() => import('./pages/notFound/PageNotFound'));
 
 function App() {
@@ -34,8 +32,6 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/home" element={<Home />} />
             <Route path="/ventures" element={<VenturesLayout />} />
-            <Route path="/blogs" element={<BlogsLayout />} />
-            <Route path="/blogs/:slug" element={<BlogPost />} />
             <Route path="*" element={<PageNotFound />} />
           </Routes>
         </Suspense>

@@ -101,8 +101,6 @@ export interface SiteManifest {
     title: string;
     description: string;
     keywords: string;
-    /** Absolute URL to the social sharing image. */
-    ogImage: string;
     /** Twitter @handle used in twitter:site. */
     twitterSite?: string;
   };
@@ -206,32 +204,4 @@ export interface VenturesManifest {
   allSectionTitle: string;
   moreLabel: string;
   ventures: VentureManifest[];
-}
-
-/* ------------------------------------------------------------------ */
-/* blogs.manifest.json                                                 */
-/* ------------------------------------------------------------------ */
-
-export interface BlogPostManifest {
-  title: string;
-  /** Card metadata. */
-  date: string;
-  readTime: string;
-  excerpt: string;
-  image: string;
-  tags: string[];
-  /**
-   * internal: rendered by a React component registered in
-   * src/pages/blogs/registry.ts and served at /blogs/<slug>.
-   * external: card links straight to `url`.
-   */
-  type: 'internal' | 'external';
-  slug?: string;
-  url?: string;
-}
-
-export interface BlogsManifest {
-  sectionTitle: string;
-  description: string;
-  posts: BlogPostManifest[];
 }
