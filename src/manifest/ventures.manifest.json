@@ -6,7 +6,7 @@
     {
       "name": "GenofX",
       "desc": "Agent friendly Cloud built specifically for the agents.",
-      "banner": "https://genofx.com/cover.svg",
+      "banner": "https://genofx.com/cover.png",
       "tech": ["React", "TypeScript", "Node.js"],
       "github": "https://github.com/genofxdotcom/genofx",
       "live": "https://genofx.com",
@@ -40,7 +40,7 @@
     {
       "name": "Postflare",
       "desc": "Social Media management tool for cloudflare infrastructure.",
-      "banner": "https://github.com/truehannan/postflare/blob/main/site/Screenshot%20from%202027-01-01%2011-10-48.png",
+      "banner": "https://github.com/truehannan/postflare/blob/main/site/screenshot.png",
       "tech": ["React", "JavaScript"],
       "github": "https://github.com/truehannan/postflare"
     }
